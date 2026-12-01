@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtuOdds V2 — Moteur de probabilités</title>
+<style>
+:root{--bg:#091321;--panel:#121f33;--panel2:#0c1829;--line:#2b3d58;--txt:#eef4ff;--muted:#9aacc7;--mint:#62e2b8;--blue:#82aaff;--gold:#ffd27a;--red:#ff9ca5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#182c47 0,#091321 48%);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:1200px;margin:auto;padding:24px 16px 50px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--mint),var(--blue));display:grid;place-items:center;color:#071523;font-weight:950;font-size:22px}h1{margin:0;font-size:clamp(23px,4vw,32px);letter-spacing:-.7px}.sub{color:var(--muted);margin:3px 0 0}.pill{border:1px solid #34516d;border-radius:99px;padding:7px 11px;color:var(--mint);font-size:12px}.layout{display:grid;grid-template-columns:1.02fr .98fr;gap:17px}.card{background:#121f33ed;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 15px 40px #0002}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;color:#cbdcf6;margin:18px 0 9px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.field{min-width:0}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}input{width:100%;padding:10px 11px;border-radius:9px;background:#0a1627;border:1px solid #30435f;color:var(--txt);font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #82aaff20}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(110deg,var(--mint),#a2efd9);color:#071923}.secondary{background:#243752;border:1px solid #405775;color:var(--txt)}.error{color:var(--red);font-size:13px;margin-top:9px}.hidden{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0a1728;border:1px solid #2b3c56;padding:12px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:20px;display:block;margin-top:4px}.bar{height:8px;background:#263650;border-radius:99px;overflow:hidden;margin-top:7px}.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--mint),var(--blue))}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #2a3a53}th{color:var(--muted);font-weight:600}td:last-child,th:last-child{text-align:right}.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.score{background:#0a1728;border:1px solid #2b3c56;border-radius:10px;text-align:center;padding:10px}.score b{font-size:19px;display:block}.score span{color:var(--muted);font-size:11px}.callout{background:#292619;border-left:3px solid var(--gold);border-radius:8px;padding:11px 12px;font-size:12px;color:#f2dfb6;margin-top:13px}.good{color:var(--mint)}.low{color:var(--gold)}.footer{text-align:center;color:#7f91ad;font-size:11px;margin-top:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.pill{display:none}}@media(max-width:480px){.wrap{padding:16px 11px 38px}.card{padding:14px}.four{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.scoregrid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main class="wrap">
+<header class="head"><div class="brand"><div class="logo">V</div><div><h1>VirtuOdds V2</h1><p class="sub">Moteur de probabilités · matchs virtuels</p></div></div><span class="pill">MODÈLE POISSON · CALCUL LOCAL</span></header>
+<div class="layout">
+<section class="card">
+<h2>1. Saisir les cotes du match</h2>
+<div class="row"><div class="field"><label>Équipe 1</label><input id="home" value="Équipe A"></div><div class="field"><label>Équipe 2</label><input id="away" value="Équipe B"></div></div>
+<div class="section"><h3>Résultat 1N2 — obligatoire</h3><div class="three">
+<div class="field"><label>1 · Domicile</label><input id="o1" type="number" min="1.01" step=".01" placeholder="2.10"></div>
+<div class="field"><label>X · Nul</label><input id="ox" type="number" min="1.01" step=".01" placeholder="3.20"></div>
+<div class="field"><label>2 · Extérieur</label><input id="o2" type="number" min="1.01" step=".01" placeholder="3.40"></div></div></div>
+<div class="section"><h3>Over / Under — saisir les deux côtés si possible</h3><div class="three">
+<div class="field"><label>Over 1,5</label><input id="ov15" type="number" min="1.01" step=".01"></div><div class="field"><label>Under 1,5</label><input id="un15" type="number" min="1.01" step=".01"></div>
+<div class="field"><label>Over 2,5</label><input id="ov25" type="number" min="1.01" step=".01"></div><div class="field"><label>Under 2,5</label><input id="un25" type="number" min="1.01" step=".01"></div>
+<div class="field"><label>Over 3,5</label><input id="ov35" type="number" min="1.01" step=".01"></div><div class="field"><label>Under 3,5</label><input id="un35" type="number" min="1.01" step=".01"></div></div></div>
+<div class="section"><h3>Les deux équipes marquent</h3><div class="row"><div class="field"><label>BTTS Oui</label><input id="btsy" type="number" min="1.01" step=".01"></div><div class="field"><label>BTTS Non</label><input id="btsn" type="number" min="1.01" step=".01"></div></div></div>
+<div class="section"><h3>Score à la mi-temps (facultatif)</h3>
+<p class="hint">Si le match est déjà à la pause, saisis le score actuel pour estimer les scores finaux possibles.</p>
+<div class="row">
+<div class="field"><label>Buts équipe 1 à la pause</label><input id="htHome" type="number" min="0" step="1" placeholder="0"></div>
+<div class="field"><label>Buts équipe 2 à la pause</label><input id="htAway" type="number" min="0" step="1" placeholder="0"></div>
+</div></div>
+<div class="section"><h3>Scores exacts (facultatif)</h3><p class="hint">Ajoute les cotes visibles pour comparer le marché des scores avec le modèle.</p><div class="four" id="scoreinputs"></div></div>
+<div class="actions"><button class="primary" id="go">Lancer l'analyse V2</button><button class="secondary" id="clear">Réinitialiser</button></div><div id="error" class="error"></div>
+</section>
+<section class="card">
+<h2>2. Synthèse du modèle</h2><div id="empty" class="hint">Renseigne au minimum les cotes 1N2, puis lance l'analyse. Les marchés de buts améliorent l'estimation du total attendu.</div>
+<div id="out" class="hidden">
+<div class="stats"><div class="stat"><small>Issue favorite</small><b id="fav">—</b></div><div class="stat"><small>Total de buts estimé</small><b id="lambda">—</b></div><div class="stat"><small>Indice de cohérence</small><b id="confidence">—</b></div></div>
+<h3>Probabilités 1N2 (marché corrigé)</h3><div id="onebars"></div>
+<h3>Distribution du nombre total de buts (modèle)</h3><table><tbody id="totals"></tbody></table>
+<h3 id="scoreHeading">Top 5 des scores du modèle</h3><div class="scoregrid" id="topscore"></div>
+<h3>Marché des scores exacts saisis</h3><div id="marketScores" class="hint">Aucune cote de score exact fournie.</div>
+<h3>Lecture des marchés complémentaires</h3><table><tbody id="extras"></tbody></table>
+<div id="explain" class="callout"></div>
+</div></section></div>
+<section class="card" style="margin-top:17px"><h2>Comment le moteur V2 travaille</h2><p class="hint">Les cotes complètes d'un marché sont converties en probabilités implicites puis normalisées pour retirer proportionnellement la marge. Le modèle ajuste ensuite une loi de Poisson sur les lignes Over/Under disponibles afin d'estimer le nombre moyen de buts. Il répartit ce total entre les deux équipes en recherchant les intensités qui rapprochent le modèle des probabilités 1N2 du bookmaker.</p><p class="hint">Si les marchés se contredisent ou si les lignes de buts manquent, l'indice de cohérence baisse. Les probabilités de score issues du modèle restent des estimations mathématiques fondées sur les cotes, pas une connaissance du générateur du match.</p></section>
+<div class="footer">VirtuOdds V2 · Aucun compte, aucune donnée envoyée : les calculs restent sur cet appareil.</div>
+</main>
+<script>
+const scoreNames=["0-0","1-0","0-1","1-1","2-0","0-2","2-1","1-2","2-2","3-0","0-3","3-1","1-3","3-2","2-3","3-3","4-0","0-4"];
+const si=document.getElementById('scoreinputs');scoreNames.forEach((s,i)=>{let d=document.createElement('div');d.className='field';d.innerHTML=`<label>${s}</label><input id="sc${i}" type="number" min="1.01" step=".01" placeholder="Cote">`;si.appendChild(d)});
+const $=id=>document.getElementById(id),v=id=>{let n=parseFloat($(id).value);return Number.isFinite(n)&&n>1?n:null},P=x=>(100*x).toFixed(1)+' %';
+function norm(odds){let r=odds.map(x=>1/x),s=r.reduce((a,b)=>a+b,0);return {p:r.map(x=>x/s),margin:s-1}}
+function pois(l,k){let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p}
+function probs(h,a,max=12){let arr=[];for(let i=0;i<=max;i++){let ph=pois(h,i);for(let j=0;j<=max;j++)arr.push({i,j,p:ph*pois(a,j)});}return arr}
+function outcome(arr){let r=[0,0,0];arr.forEach(x=>{r[x.i>x.j?0:x.i===x.j?1:2]+=x.p});return r}
+function fitTotal(lines){if(!lines.length)return {lambda:2.55,err:null};let best={err:Infinity,lambda:2.5};for(let l=.35;l<=5.5;l+=.005){let e=0;lines.forEach(x=>{let over=1-Array.from({length:x.k+1},(_,i)=>pois(l,i)).reduce((a,b)=>a+b,0);e+=(over-x.p)**2});if(e<best.err)best={lambda:l,err:e/lines.length}}return best}
+function analyze(){
+ $('error').textContent='';let odds=['o1','ox','o2'].map(v);if(odds.some(x=>!x)){ $('error').textContent='Les trois cotes 1N2 sont obligatoires.';return}
+ let m=norm(odds),target=m.p;
+ let lineDefs=[['ov15','un15',1],['ov25','un25',2],['ov35','un35',3]],lines=[];
+ lineDefs.forEach(([oi,ui,k])=>{let a=v(oi),b=v(ui);if(a&&b)lines.push({k,p:norm([a,b]).p[0],name:'Over '+(k+.5)});});
+ // Si une seule face d'une ligne est disponible, sa probabilité reste brute et moins fiable.
+ let lambdaFit=fitTotal(lines),lt=lambdaFit.lambda;
+ let best={err:Infinity,h:lt*.52,a:lt*.48};
+ for(let h=.15;h<=Math.min(5.5,lt-.1);h+=.025){let a=lt-h;if(a<=.1)continue;let r=outcome(probs(h,a));let e=r.reduce((s,x,i)=>s+(x-target[i])**2,0);if(e<best.err)best={err:e,h,a};}
+ let model=probs(best.h,best.a),outc=outcome(model);
+ let fav=target.indexOf(Math.max(...target)),names=[$('home').value.trim()||'Équipe 1',$('away').value.trim()||'Équipe 2'];
+ $('fav').textContent=['1 · '+names[0],'X · Nul','2 · '+names[1]][fav];$('lambda').textContent=lt.toFixed(2);
+ let err1=Math.sqrt(best.err/3),errT=lambdaFit.err===null?null:Math.sqrt(lambdaFit.err);
+ let consistency= Math.max(0,Math.min(99,100*(1-Math.min(1,err1*2+(errT===null?.2:errT*2)))));
+ $('confidence').textContent=consistency.toFixed(0)+'/100';
+ $('onebars').innerHTML=target.map((p,i)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${['1 · '+names[0],'X · Nul','2 · '+names[1]][i]}</span><b>${P(p)}</b></div><div class="bar"><i style="width:${p*100}%"></i></div></div>`).join('');
+ let totals=[0,0,0];model.forEach(x=>{let n=x.i+x.j;totals[n<=1?0:n<=3?1:2]+=x.p});
+ $('totals').innerHTML=[['0–1 but',totals[0]],['2–3 buts',totals[1]],['4 buts ou plus',totals[2]]].map(x=>`<tr><td>${x[0]}</td><td>${P(x[1])}</td></tr>`).join('');
+ let htH=$('htHome').value.trim()===''?null:Number($('htHome').value),htA=$('htAway').value.trim()===''?null:Number($('htAway').value);
+ let hasHT=htH!==null&&htA!==null&&Number.isInteger(htH)&&Number.isInteger(htA)&&htH>=0&&htA>=0;
+ let finalDist;
+ if(hasHT){
+   // Approximation prudente : environ la moitié des buts attendus pré-match reste à marquer.
+   let rem=probs(Math.max(.08,best.h*.5),Math.max(.08,best.a*.5));
+   finalDist=rem.map(x=>({i:x.i+htH,j:x.j+htA,p:x.p}));
+   $('scoreHeading').textContent='Top 5 des scores finaux estimés depuis la mi-temps';
+ } else {
+   finalDist=model;
+   $('scoreHeading').textContent='Top 5 des scores du match entier';
+ }
+ let sorted=[...finalDist].sort((a,b)=>b.p-a.p).slice(0,5);
+ $('topscore').innerHTML=sorted.map(x=>`<div class="score"><b>${x.i}-${x.j}</b><span>${P(x.p)}</span></div>`).join('');
+ let exact=[];scoreNames.forEach((s,i)=>{let o=v('sc'+i);if(o)exact.push({s,o})});exact.sort((a,b)=>a.o-b.o);
+ if(exact.length){let n=norm(exact.map(x=>x.o));$('marketScores').innerHTML='<table>'+exact.slice(0,8).map(x=>{let i=exact.indexOf(x);return `<tr><td>${x.s}</td><td>Cote ${x.o.toFixed(2)}</td><td>${P(n.p[i])}</td></tr>`}).join('')+'</table><p class="hint">Probabilités normalisées uniquement parmi les scores renseignés ; ce n’est pas une distribution exhaustive.</p>'}else $('marketScores').textContent='Aucune cote de score exact fournie.';
+ let extra=[];[['BTTS Oui','btsy','btsn'],['Over 1,5','ov15','un15'],['Over 2,5','ov25','un25'],['Over 3,5','ov35','un35']].forEach(([name,a,b])=>{let x=v(a),y=v(b);if(x&&y)extra.push([name,P(norm([x,y]).p[0])])});
+ $('extras').innerHTML=extra.length?extra.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join(''):'<tr><td colspan="2">Aucune paire de marché complémentaire complète saisie.</td></tr>';
+ let issues=[];if(!lines.length)issues.push('Aucune paire Over/Under complète : le total de buts utilise une hypothèse de départ (2,55), donc cette partie est peu informative.');if(err1>.12)issues.push('Le modèle Poisson ne reproduit pas bien les cotes 1N2 : les marchés peuvent être incohérents avec cette hypothèse.');if(lambdaFit.err!==null&&lambdaFit.err>.012)issues.push('Les différentes lignes de buts sont difficiles à expliquer par une simple loi de Poisson.');if(consistency<55)issues.push('Indice faible : éviter de traiter les scores calculés comme des signaux forts.');if(!issues.length)issues.push('Les marchés fournis sont relativement compatibles avec ce modèle simple. Cela ne prouve pas que le résultat soit prévisible.');
+ let htNote=hasHT?' Score à la pause : '+htH+'-'+htA+'. Les scores finaux ajoutent des buts restants selon une hypothèse simplifiée (environ 50 % des intensités pré-match) ; sans cotes live, cette estimation reste indicative.':'';
+ $('explain').textContent=issues.join(' ')+(lines.length?' Total moyen estimé : '+lt.toFixed(2)+' buts ; intensités estimées : '+names[0]+' '+best.h.toFixed(2)+' et '+names[1]+' '+best.a.toFixed(2)+'.':'')+htNote;
+ $('empty').classList.add('hidden');$('out').classList.remove('hidden');
+}
+$('go').onclick=analyze;$('clear').onclick=()=>{document.querySelectorAll('input').forEach(x=>x.value='');$('home').value='Équipe A';$('away').value='Équipe B';$('error').textContent='';$('out').classList.add('hidden');$('empty').classList.remove('hidden')};
+</script></body></html>
